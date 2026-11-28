@@ -93,6 +93,8 @@ h3{font-family:var(--serif);font-weight:400;line-height:1.15}
 
 
 /* COVER: top portion fixes */
+.tick{display:none}
+@keyframes tick{to{transform:translateX(-50%)}}
 .cv-pill,.cv-years,.cv-next{display:none}
 @media (max-width:900px){
   .cover .hero{aspect-ratio:auto;height:clamp(260px,calc(100vh - 330px),520px);height:clamp(260px,calc(100svh - 330px),520px)}
@@ -104,12 +106,12 @@ h3{font-family:var(--serif);font-weight:400;line-height:1.15}
   .cover .coverfoot{font-size:min(3vw,16px);letter-spacing:.08em;margin-top:12px}
 }
 @media (min-width:901px){
-  .cover .wrap{max-width:1215px;display:grid;grid-template-columns:5fr 6fr;grid-template-rows:1fr auto auto 1fr}
+  .cover .wrap{max-width:1215px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-rows:1fr auto auto 1fr}
   .cover .wrap::before{content:"";grid-column:2;grid-row:1/5;border-left:2px solid var(--gold);background:radial-gradient(520px 320px at 90% 0%,rgba(220,185,107,.16),transparent 70%),var(--navy)}
   .cover .hero{grid-row:1/5;grid-column:1;aspect-ratio:auto;height:clamp(485px,calc(100vh - 190px),680px)}
   .cover .namebar,.cover .coverfoot{grid-column:2;background:none;border:0;position:relative;text-align:left}
   .cover .namebar{grid-row:2;display:flex;flex-direction:column;padding:0 48px}
-  .cover .coverfoot{grid-row:3;margin:0;color:var(--gold);padding:18px 48px 0;font-size:16px;letter-spacing:.1em}
+  .cover .coverfoot{grid-row:3;margin:24px 0 0;color:var(--gold);padding:14px 0;border-top:1px solid rgba(220,185,107,.28);font-size:16px;letter-spacing:.1em}
   .cover .namebar h1{font-size:clamp(34px,3.7vw,54px);white-space:nowrap}
   .cover .namebar p{font-size:clamp(16px,1.5vw,21px);margin-top:14px}
   .cv-pill{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-bottom:20px;padding:7px 15px;border:1px solid rgba(220,185,107,.45);background:rgba(220,185,107,.08);border-radius:999px;color:var(--gold);font-family:var(--cond);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:15px}
@@ -126,6 +128,14 @@ h3{font-family:var(--serif);font-weight:400;line-height:1.15}
   .cv-years{display:flex;flex-direction:column;position:absolute;right:0;bottom:0;background:var(--gold);color:var(--navy);padding:14px 22px 14px;text-align:center}
   .cv-years b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
   .cv-years span{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;line-height:1.25;margin-top:4px}
+  .cover .coverfoot .st{display:none}
+  .tick{display:block;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+  .tick-track{display:flex;width:max-content;animation:tick 45s linear infinite}
+  .tick:hover .tick-track{animation-play-state:paused}
+  .tick .grp{display:flex;flex:none}
+  .tick .grp span{display:inline-flex;align-items:center;padding-right:1.6em}
+  .tick .grp span::after{content:"";width:5px;height:5px;margin-left:1.6em;transform:rotate(45deg);background:var(--gold)}
+  @media (prefers-reduced-motion:reduce){.tick-track{animation:none;width:auto}.tick{-webkit-mask-image:none;mask-image:none;white-space:normal}.tick .dup{display:none}.tick .grp{flex-wrap:wrap}}
 }
 /* PROFILE */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;background:var(--maroon);color:var(--cream);padding:34px 30px;margin-bottom:38px}
@@ -385,7 +395,7 @@ body.no-bar .wa{bottom:18px}
       <h1>Ms. Shruti Tiwari</h1>
       <p>Life & Sales Coach <i>&middot;</i> Corporate Trainer <i>&middot;</i> Inspirational Speaker</p>
     </div>
-    <div class="coverfoot">Life Coaching <i>&middot;</i> Sales &amp; Leadership <i>&middot;</i> Train the Trainer</div>
+    <div class="coverfoot"><span class="st">Life Coaching <i>&middot;</i> Sales &amp; Leadership <i>&middot;</i> Train the Trainer</span><div class="tick" aria-hidden="true"><div class="tick-track"><div class="grp"><span>Life Coaching</span><span>Sales Training</span><span>Closing &amp; Objection Handling</span><span>Leadership &amp; Influence</span><span>Team Motivation</span><span>Communication &amp; Soft Skills</span><span>Train the Trainer</span><span>Money Mindset</span><span>Mental Wellness</span><span>Keynotes &amp; Live Online</span></div><div class="grp dup"><span>Life Coaching</span><span>Sales Training</span><span>Closing &amp; Objection Handling</span><span>Leadership &amp; Influence</span><span>Team Motivation</span><span>Communication &amp; Soft Skills</span><span>Train the Trainer</span><span>Money Mindset</span><span>Mental Wellness</span><span>Keynotes &amp; Live Online</span></div></div></div></div>
   </div>
 </section>
 <hr class="rule">
