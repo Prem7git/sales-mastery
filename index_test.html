@@ -92,10 +92,10 @@ h3{font-family:var(--serif);font-weight:400;line-height:1.15}
 .coverfoot i{font-style:normal;margin:0 .7em}
 
      /* COVER: top portion fixes */
-.cv-pill,.cv-years{display:none}
+.cv-pill,.cv-years,.cv-next{display:none}
 @media (max-width:900px){
-  .cover .hero{aspect-ratio:auto;height:clamp(200px,40vh,400px);height:clamp(200px,40svh,400px)}
-  .cover .hero img{object-position:50% 12%}
+  .cover .hero{aspect-ratio:auto;height:clamp(260px,calc(100vh - 330px),520px);height:clamp(260px,calc(100svh - 330px),520px)}
+  .cover .hero img{object-position:50% 0}
   .topline{font-size:min(3.4vw,15px);letter-spacing:.1em;padding:12px 8px}
   .cover .namebar{padding:16px 12px 18px}
   .cover .namebar h1{font-size:min(6.2vw,48px);white-space:nowrap}
@@ -104,15 +104,23 @@ h3{font-family:var(--serif);font-weight:400;line-height:1.15}
 }
 @media (min-width:901px){
   .cover .wrap{max-width:1215px;display:grid;grid-template-columns:5fr 6fr;grid-template-rows:1fr auto}
-  .cover .wrap::before{content:"";grid-column:2;grid-row:1/3;border-left:2px solid var(--gold);background:radial-gradient(520px 320px at 90% 0%,rgba(220,185,107,.16),transparent 70%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/44px 44px,var(--navy)}
-  .cover .hero{grid-row:1/3;grid-column:1}
+  .cover .wrap::before{content:"";grid-column:2;grid-row:1/3;border-left:2px solid var(--gold);background:radial-gradient(520px 320px at 90% 0%,rgba(220,185,107,.16),transparent 70%),var(--navy)}
   .cover .namebar,.cover .coverfoot{grid-column:2;background:none;border:0;position:relative;text-align:left}
-  .cover .namebar{grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding:48px 48px 0}
+  .cover .namebar{grid-row:1;display:flex;flex-direction:column;justify-content:flex-end;padding:36px 48px 0}
   .cover .coverfoot{grid-row:2;margin:0;color:var(--gold);padding:22px 48px 48px;font-size:15px}
   .cover .namebar h1{font-size:clamp(30px,3.2vw,46px);white-space:nowrap}
   .cover .namebar p{font-size:clamp(14px,1.3vw,18px);margin-top:14px}
   .cv-pill{display:inline-flex;align-items:center;gap:9px;align-self:flex-start;margin-bottom:20px;padding:7px 15px;border:1px solid rgba(220,185,107,.45);background:rgba(220,185,107,.08);border-radius:999px;color:var(--gold);font-family:var(--cond);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:14px}
   .cv-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .cv-next{display:block;align-self:flex-start;margin-bottom:auto;width:min(100%,440px);padding:16px 20px 18px;border:1px solid rgba(220,185,107,.4);background:rgba(255,255,255,.04);border-radius:10px}
+  .cv-next small{display:flex;align-items:center;gap:8px;font-family:var(--cond);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:13px;color:#ff6b6b}
+  .cv-next small::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:blink 1.4s infinite}
+  .cv-next strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.7vw,23px);line-height:1.2;color:var(--cream);margin:8px 0 0}
+  .cv-next .row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:12px}
+  .cv-next span{font-size:14px;color:#b9bfce}
+  .cv-next a{flex:none;background:var(--gold);color:var(--navy);font-family:var(--cond);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:16px;text-decoration:none;padding:9px 16px;border-radius:2px}
+  .cv-next a:hover{background:#f0d796}
+  body.no-bar .cv-next{display:none}
   .cv-years{display:flex;flex-direction:column;position:absolute;right:0;bottom:0;background:var(--gold);color:var(--navy);padding:14px 22px 14px;text-align:center}
   .cv-years b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
   .cv-years span{font-family:var(--cond);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:12px;line-height:1.25;margin-top:4px}
@@ -370,6 +378,7 @@ body.no-bar .wa{bottom:18px}
   <div class="wrap">
     <div class="ph hero"><img src="img/hero.jpg" alt="Ms. Shruti Tiwari, life & sales coach, corporate trainer and inspirational speaker" width="1400" height="1788" fetchpriority="high"><div class="cv-years"><b>11+</b><span>Years of<br>Influence</span></div></div>
     <div class="namebar">
+      <div class="cv-next"><small>Next Session</small><strong id="cvTitle">Sales Warrior Bootcamp, December 1st</strong><div class="row"><span id="cvNote">Live Webinar, 7:30 PM</span><a id="cvBtn" href="https://www.coachshrutitiwari.com/swb">Register Now &rarr;</a></div></div>
       <div class="cv-pill">11+ Years &middot; 1000+ Workshops</div>
       <h1>Ms. Shruti Tiwari</h1>
       <p>Life & Sales Coach <i>&middot;</i> Corporate Trainer <i>&middot;</i> Inspirational Speaker</p>
@@ -741,6 +750,12 @@ body.no-bar .wa{bottom:18px}
     if (C.WORKSHOP_NOTE) note.textContent = C.WORKSHOP_NOTE; else note.style.display = 'none';
     if (C.REGISTER_URL) d.getElementById('regBtn').href = C.REGISTER_URL;
     if (C.REGISTER_LABEL) d.getElementById('regBtn').textContent = C.REGISTER_LABEL;
+           var cb = d.getElementById('cvBtn');
+    if (cb) {
+      if (C.WORKSHOP_TITLE) d.getElementById('cvTitle').textContent = C.WORKSHOP_TITLE;
+      if (C.WORKSHOP_NOTE) d.getElementById('cvNote').textContent = C.WORKSHOP_NOTE;
+      if (C.REGISTER_URL) cb.href = C.REGISTER_URL;
+    }
     var setH = function(){ de.style.setProperty('--bar-h', bar.offsetHeight + 'px'); };
     setH(); window.addEventListener('resize', setH);
     if (window.ResizeObserver) new ResizeObserver(setH).observe(bar);
