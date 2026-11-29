@@ -1,373 +1,375 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>You're Registered! | Sales Warrior Blueprint</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#1c1c2e;
-  --gold:#f5a000;
-  --gold2:#d98c00;
-  --green:#25D366;
-  --green2:#1da851;
-  --white:#ffffff;
-  --muted:#a0a8c0;
-  --border:rgba(255,255,255,0.09);
-  --card:#22223a;
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Poppins',sans-serif;
-  background:var(--bg);
-  color:var(--white);
-  min-height:100vh;
-  overflow-x:hidden;
+// Razorpay Payment Page webhook: Sales Warrior Blueprint + Bootcamp
+// Event: payment.captured
+// On a successful payment: registers the buyer on Zoom (unique link),
+// emails them the confirmation, alerts the admin and saves a row to Google Sheet.
+
+const crypto = require("crypto");
+const nodemailer = require("nodemailer");
+
+// One webhook serves both products. The payment amount decides which one it is.
+// Each product has its own Zoom meeting, Sheet URL and session date/time.
+function getProducts() {
+  return [
+    {
+      name: "Sales Warrior Blueprint",
+      amountPaise: Number(process.env.BP_AMOUNT_PAISE || 29900),
+      sheetUrl: process.env.BLUEPRINT_SHEET_URL,
+      meetingId: process.env.ZOOM_MEETING_ID,
+      date: process.env.BP_SESSION_DATE,
+      time: process.env.BP_SESSION_TIME,
+    },
+    {
+      name: "Sales Warrior Bootcamp",
+      amountPaise: Number(process.env.BOOTCAMP_AMOUNT_PAISE || 1599900),
+      sheetUrl: process.env.BOOTCAMP_SHEET_URL,
+      meetingId: process.env.BOOTCAMP_ZOOM_MEETING_ID,
+      date: process.env.BOOTCAMP_SESSION_DATE,
+      time: process.env.BOOTCAMP_SESSION_TIME,
+    },
+  ];
 }
 
-/* ── TOP BAR ── */
-.top-bar{
-  background:var(--green);
-  text-align:center;
-  padding:10px 16px;
-  font-family:'Montserrat',sans-serif;
-  font-weight:800;
-  font-size:12px;
-  color:#fff;
-  letter-spacing:0.3px;
-}
+// Vercel must not parse the body: we need the raw bytes to verify the signature.
+// (Defined at the bottom, after module.exports.)
 
-/* ── CONFETTI CANVAS ── */
-#confetti-canvas{
-  position:fixed;top:0;left:0;width:100%;height:100%;
-  pointer-events:none;z-index:0;
-}
-
-/* ── MAIN WRAP ── */
-.wrap{
-  position:relative;z-index:1;
-  max-width:480px;margin:0 auto;
-  padding:28px 20px 100px;
-  text-align:center;
-}
-
-/* ── SUCCESS ICON ── */
-.success-icon-wrap{
-  margin:0 auto 20px;
-  width:90px;height:90px;
-  background:linear-gradient(135deg,#3ecf6e,#25D366);
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-size:44px;
-  box-shadow:0 0 0 12px rgba(37,211,102,0.12), 0 8px 32px rgba(37,211,102,0.3);
-  animation:pop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
-}
-@keyframes pop{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
-
-/* ── HEADLINE ── */
-.reg-title{
-  font-family:'Montserrat',sans-serif;
-  font-size:clamp(22px,6vw,30px);
-  font-weight:900;
-  color:var(--white);
-  margin-bottom:8px;
-  animation:fadeUp 0.5s 0.15s both;
-}
-.reg-sub{
-  font-size:14px;
-  color:rgba(255,255,255,0.7);
-  line-height:1.65;
-  margin-bottom:22px;
-  animation:fadeUp 0.5s 0.25s both;
-}
-.reg-sub strong{color:var(--gold)}
-@keyframes fadeUp{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
-
-/* ── EVENT REMINDER BOX ── */
-.event-box{
-  background:rgba(245,160,0,0.08);
-  border:1.5px solid rgba(245,160,0,0.3);
-  border-radius:12px;
-  padding:16px;
-  margin-bottom:24px;
-  display:flex;flex-wrap:wrap;justify-content:center;gap:14px;
-  animation:fadeUp 0.5s 0.3s both;
-}
-.ev-item{font-size:13px;font-weight:500;color:var(--white)}
-.ev-item b{color:var(--gold)}
-
-/* ── WHATSAPP SECTION ── */
-.wa-section{
-  background:rgba(37,211,102,0.07);
-  border:2px solid rgba(37,211,102,0.35);
-  border-radius:16px;
-  padding:22px 18px;
-  margin-bottom:24px;
-  animation:fadeUp 0.5s 0.4s both;
-}
-.wa-lock-badge{
-  display:inline-flex;align-items:center;gap:6px;
-  background:rgba(37,211,102,0.15);
-  border:1px solid rgba(37,211,102,0.3);
-  border-radius:20px;padding:5px 14px;
-  font-size:11px;font-weight:700;color:#3ecf6e;
-  margin-bottom:12px;
-}
-.wa-section h2{
-  font-family:'Montserrat',sans-serif;
-  font-size:18px;font-weight:900;
-  color:var(--white);margin-bottom:8px;
-}
-.wa-section p{
-  font-size:13px;color:rgba(255,255,255,0.7);
-  line-height:1.6;margin-bottom:16px;
-}
-.wa-perks{
-  list-style:none;text-align:left;margin-bottom:18px;
-}
-.wa-perks li{
-  font-size:13px;padding:6px 0;
-  color:rgba(255,255,255,0.85);
-  display:flex;align-items:center;gap:9px;
-  border-bottom:1px solid rgba(255,255,255,0.06);
-}
-.wa-perks li:last-child{border-bottom:none}
-.wa-perks li .wi{
-  width:20px;height:20px;background:var(--green);border-radius:5px;
-  display:flex;align-items:center;justify-content:center;
-  font-size:11px;color:#fff;font-weight:900;flex-shrink:0;
-}
-/* BIG GREEN WHATSAPP BUTTON */
-.wa-btn{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;padding:18px 20px;
-  background:linear-gradient(135deg,var(--green),var(--green2));
-  color:#fff;
-  font-family:'Montserrat',sans-serif;font-weight:900;
-  font-size:16px;border:none;border-radius:12px;cursor:pointer;
-  text-decoration:none;
-  box-shadow:0 8px 32px rgba(37,211,102,0.45);
-  transition:transform 0.18s,filter 0.18s;
-  animation:pulse-green 2s ease-in-out infinite;
-}
-.wa-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
-.wa-btn svg{width:26px;height:26px;flex-shrink:0}
-.wa-compulsory{
-  font-size:11px;color:rgba(255,255,255,0.5);
-  margin-top:10px;font-style:italic;
-}
-.wa-compulsory strong{color:#3ecf6e}
-@keyframes pulse-green{
-  0%,100%{box-shadow:0 8px 32px rgba(37,211,102,0.45)}
-  50%{box-shadow:0 8px 48px rgba(37,211,102,0.7)}
-}
-
-/* ── STEPS CARD ── */
-.steps-card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;padding:20px 18px;
-  margin-bottom:24px;text-align:left;
-  animation:fadeUp 0.5s 0.5s both;
-}
-.steps-card h3{
-  font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;
-  color:var(--gold);margin-bottom:14px;text-align:center;
-}
-.step-item{
-  display:flex;align-items:flex-start;gap:12px;
-  padding:10px 0;border-bottom:1px solid var(--border);
-}
-.step-item:last-child{border-bottom:none}
-.step-num{
-  width:28px;height:28px;border-radius:50%;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
-  font-size:13px;display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;margin-top:1px;
-}
-.step-text{font-size:13px;color:rgba(255,255,255,0.8);line-height:1.55}
-.step-text strong{color:var(--white)}
-
-/* ── NO RECORDING WARNING ── */
-.no-rec{
-  background:rgba(232,64,64,0.08);
-  border:1.5px solid rgba(232,64,64,0.3);
-  border-radius:10px;padding:12px 16px;
-  font-size:12px;color:rgba(255,255,255,0.75);
-  line-height:1.6;margin-bottom:20px;
-  display:flex;align-items:flex-start;gap:10px;
-  animation:fadeUp 0.5s 0.6s both;
-}
-.no-rec .icon{font-size:18px;flex-shrink:0;margin-top:1px}
-
-/* ── SHARE SECTION ── */
-.share-section{
-  margin-bottom:24px;
-  animation:fadeUp 0.5s 0.65s both;
-}
-.share-section h3{
-  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;
-  color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px;
-}
-.share-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.share-btn{
-  display:flex;align-items:center;gap:6px;
-  padding:10px 16px;border-radius:8px;
-  font-family:'Montserrat',sans-serif;font-weight:700;font-size:12px;
-  border:none;cursor:pointer;color:#fff;
-}
-.share-btn.wa{background:#25D366}
-.share-btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
-.share-btn.copy{background:var(--card);border:1px solid var(--border);color:var(--muted)}
-
-/* ── BACK LINK ── */
-.back-link{
-  font-size:12px;color:var(--muted);
-  display:inline-flex;align-items:center;gap:5px;
-  animation:fadeUp 0.5s 0.7s both;
-}
-.back-link:hover{color:var(--gold)}
-</style>
-</head>
-<body>
-
-<canvas id="confetti-canvas"></canvas>
-
-<div class="top-bar">🎉 YOU'RE IN! Check your email for the joining link.</div>
-
-<div class="wrap">
-
-  <!-- SUCCESS ICON -->
-  <div class="success-icon-wrap">🎉</div>
-
-  <!-- HEADLINE -->
-  <h1 class="reg-title">You're Registered!</h1>
-  <p class="reg-sub">
-    Welcome to <strong>Sales Warrior Bootcamp</strong> Live Workshop by Coach Shruti Tiwari.<br>
-    Your seat is confirmed. 🙌
-  </p>
-
-  <!-- EVENT REMINDER -->
-  <div class="event-box">
-    <div class="ev-item"><b>📅 Date:</b> As mentioned in your confirmation email</div>
-    <div class="ev-item"><b>🕐 Time:</b> As mentioned in your confirmation email</div>
-    <div class="ev-item"><b>🎥 Platform:</b> Zoom Live</div>
-    <div class="ev-item"><b>🌐 Language:</b> Hindi + English</div>
-  </div>
-
-  <!-- EMAIL: JOINING LINK -->
-  <div class="wa-section">
-    <div class="wa-lock-badge">📧 NEXT STEP</div>
-    <h2>Check Your Email for Your Zoom Link</h2>
-    <p>
-      Your <strong>personal Zoom joining link</strong> and the session details have been sent to the email address you used while registering. It usually arrives within a few minutes.
-    </p>
-    <ul class="wa-perks">
-      <li><span class="wi">✓</span> Check your Inbox, and also your Spam / Promotions folder</li>
-      <li><span class="wi">✓</span> Your link is unique to you, so please do not share it</li>
-      <li><span class="wi">✓</span> Not received within 15 minutes? Write to us at team.risewithshruti@gmail.com</li>
-    </ul>
-  </div>
-
-  <!-- NEXT STEPS -->
-  <div class="steps-card">
-    <h3>📋 Your Next Steps</h3>
-    <div class="step-item">
-      <div class="step-num">1</div>
-      <div class="step-text"><strong>Check your email</strong> for your personal Zoom joining link (also look in Spam / Promotions).</div>
-    </div>
-    <div class="step-item">
-      <div class="step-num">2</div>
-      <div class="step-text"><strong>Open the confirmation email</strong> and note the session date, time and your Zoom link.</div>
-    </div>
-    <div class="step-item">
-      <div class="step-num">3</div>
-      <div class="step-text"><strong>Save the date &amp; time</strong> in your calendar so you don't miss this life-changing session.</div>
-    </div>
-    <div class="step-item">
-      <div class="step-num">4</div>
-      <div class="step-text"><strong>Tell a friend</strong> & share this webinar with someone who needs it!</div>
-    </div>
-  </div>
-
-  <!-- NO RECORDING WARNING -->
-  <div class="no-rec">
-    <span class="icon">⚠️</span>
-    <span><strong style="color:#ff6b6b">No recording will be provided.</strong> This is a LIVE-only session. You must attend live to get the complete value, insights, and the Q&amp;A with Coach Shruti.</span>
-  </div>
-
-  <!-- SHARE WITH FRIENDS -->
-  <div class="share-section">
-    <h3>Share with a friend.</h3>
-    <div class="share-btns">
-      <button class="share-btn wa" onclick="shareWA()">📲 Share on WhatsApp</button>
-      <button class="share-btn copy" onclick="copyLink()">🔗 Copy Link</button>
-    </div>
-  </div>
-
-  <!-- BACK LINK -->
-  <a href="index.html" class="back-link">← Back to Webinar Page</a>
-
-</div>
-
-<script>
-/* ── CONFETTI ── */
-(function(){
-  const canvas=document.getElementById('confetti-canvas');
-  const ctx=canvas.getContext('2d');
-  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
-  window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight});
-  const colors=['#f5a000','#ffc84a','#25D366','#3ecf6e','#ffffff','#ff6b6b','#4dabf7'];
-  const pieces=[];
-  for(let i=0;i<120;i++){
-    pieces.push({
-      x:Math.random()*canvas.width,
-      y:Math.random()*canvas.height-canvas.height,
-      w:Math.random()*10+5,h:Math.random()*6+4,
-      color:colors[Math.floor(Math.random()*colors.length)],
-      rot:Math.random()*360,
-      spin:Math.random()*6-3,
-      vx:Math.random()*2-1,
-      vy:Math.random()*3+2,
-      opacity:1
-    });
-  }
-  let frame=0;
-  function draw(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    pieces.forEach(p=>{
-      ctx.save();
-      ctx.globalAlpha=p.opacity;
-      ctx.translate(p.x,p.y);
-      ctx.rotate(p.rot*Math.PI/180);
-      ctx.fillStyle=p.color;
-      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
-      ctx.restore();
-      p.y+=p.vy;p.x+=p.vx;p.rot+=p.spin;
-      if(frame>180)p.opacity-=0.008;
-    });
-    frame++;
-    if(frame<400)requestAnimationFrame(draw);
-    else ctx.clearRect(0,0,canvas.width,canvas.height);
-  }
-  draw();
-})();
-
-/* ── SHARE ── */
-function shareWA(){
-  const text=encodeURIComponent("Maine Sales Warrior Bootcamp Live Workshop ke liye register kar liya hai🎯\n\nCoach Shruti Tiwari ma'am se seekho - High-Ticket Closing, Objection Handling aur Sales Confidence!\n\n100% worth it hai. Tere business ko grow karane ke liye isse better opportunity nahi mil sakti 👇\nhttps://www.coachshrutitiwari.com/swb");
-  window.open('https://wa.me/?text='+text,'_blank');
-}
-function copyLink(){
-  navigator.clipboard.writeText('https://www.coachshrutitiwari.com/swb').then(()=>{
-    const btn=document.querySelector('.share-btn.copy');
-    btn.textContent='✅ Copied!';
-    setTimeout(()=>btn.textContent='🔗 Copy Link',2000);
+function readRawBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    req.on("data", (c) => chunks.push(c));
+    req.on("end", () => resolve(Buffer.concat(chunks)));
+    req.on("error", reject);
   });
 }
-</script>
-</body>
-</html>
+
+function verifySignature(raw, signature, secret) {
+  const expected = crypto.createHmac("sha256", secret).update(raw).digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(String(signature || ""));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+
+function esc(s) {
+  return String(s == null ? "" : s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// Razorpay custom-field keys can come in different shapes ("Name", "full_name",
+// "Others (Please Specify)"), so we match on a normalised key.
+function normKey(k) {
+  return String(k).toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function pickField(notes, names) {
+  for (const [k, v] of Object.entries(notes)) {
+    if (names.includes(normKey(k)) && v) return String(v).trim();
+  }
+  return "";
+}
+
+function pickOther(notes) {
+  for (const [k, v] of Object.entries(notes)) {
+    if (normKey(k).startsWith("other") && v) return String(v).trim();
+  }
+  return "";
+}
+
+async function registerOnZoom(name, email, meetingId) {
+  const { ZOOM_ACCOUNT_ID, ZOOM_CLIENT_ID, ZOOM_CLIENT_SECRET } = process.env;
+  const ZOOM_MEETING_ID = meetingId;
+  if (!ZOOM_ACCOUNT_ID || !ZOOM_CLIENT_ID || !ZOOM_CLIENT_SECRET || !ZOOM_MEETING_ID) {
+    throw new Error("Zoom env variables or meeting ID missing for this product");
+  }
+
+  const basic = Buffer.from(`${ZOOM_CLIENT_ID}:${ZOOM_CLIENT_SECRET}`).toString("base64");
+  const tokenRes = await fetch(
+    `https://zoom.us/oauth/token?grant_type=account_credentials&account_id=${ZOOM_ACCOUNT_ID}`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Basic ${basic}`,
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+    }
+  );
+  const tokenData = await tokenRes.json();
+  if (!tokenData.access_token) {
+    throw new Error("Zoom token failed: " + JSON.stringify(tokenData));
+  }
+
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  const regRes = await fetch(
+    `https://api.zoom.us/v2/meetings/${ZOOM_MEETING_ID}/registrants`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        first_name: parts[0] || "Guest",
+        last_name: parts.slice(1).join(" ") || ".",
+        email,
+      }),
+    }
+  );
+  const reg = await regRes.json();
+  if (!reg.join_url) {
+    throw new Error("Zoom registrant failed: " + JSON.stringify(reg));
+  }
+  return reg.join_url;
+}
+
+function mailer() {
+  return nodemailer.createTransport({
+    service: "gmail",
+    auth: { user: process.env.MAIL_USER, pass: process.env.MAIL_APP_PASSWORD },
+  });
+}
+
+async function sendConfirmation({ product, name, email, paymentId, zoomLink, amountRupees }) {
+  const date = product.date || "To be announced";
+  const time = product.time || "To be announced";
+  const wa = process.env.WHATSAPP_GROUP_LINK;
+
+  const zoomBlock = zoomLink
+    ? `<p style="margin:0 0 6px"><b>Your personal Zoom link:</b></p>
+       <p style="margin:0 0 6px"><a href="${esc(zoomLink)}" style="color:#c8923a">${esc(zoomLink)}</a></p>
+       <p style="margin:0;color:#b04040;font-size:12px">This link is unique to you. Please do not share it.</p>`
+    : `<p style="margin:0">Your personal Zoom link will be emailed to you shortly.</p>`;
+
+  const waBlock = wa
+    ? `<p style="margin:24px 0 8px"><b>Join the WhatsApp community for updates and reminders:</b></p>
+       <a href="${esc(wa)}" style="display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:bold">Join WhatsApp Group</a>`
+    : "";
+
+  const html = `
+  <div style="font-family:Arial,sans-serif;max-width:560px;margin:auto">
+    <div style="background:#1c1c2e;padding:24px;text-align:center;border-radius:12px 12px 0 0">
+      <h1 style="color:#f5a000;margin:0;font-size:22px">${esc(product.name)}</h1>
+    </div>
+    <div style="background:#fff;padding:28px;border:1px solid #eee;border-radius:0 0 12px 12px;color:#333;line-height:1.5">
+      <h2 style="margin-top:0">Hi ${esc(name || "there")}, your seat is confirmed!</h2>
+      <p>Thank you for registering. We are excited to have you with us.</p>
+      <div style="background:#fdf0d4;border-left:4px solid #c8923a;padding:14px 16px;border-radius:4px;margin:18px 0">
+        <b>Date:</b> ${esc(date)}<br>
+        <b>Time:</b> ${esc(time)}<br>
+        <b>Format:</b> Live on Zoom
+      </div>
+      ${zoomBlock}
+      ${waBlock}
+      <p style="color:#888;font-size:13px;margin-top:24px">Payment ID: ${esc(paymentId)} &middot; Amount paid: &#8377;${esc(amountRupees)}</p>
+      <p style="color:#888;font-size:13px">Team Shruti Tiwari</p>
+    </div>
+  </div>`;
+
+  await mailer().sendMail({
+    from: `"Coach Shruti Tiwari" <${process.env.MAIL_USER}>`,
+    to: email,
+    subject: `Seat confirmed: ${product.name}`,
+    html,
+  });
+}
+
+async function sendAdminAlert(d, problems, product) {
+  const to = process.env.ADMIN_EMAIL || process.env.MAIL_USER;
+  const issues = problems.length
+    ? `<p style="color:#b04040"><b>Needs attention:</b><br>${problems.map(esc).join("<br>")}</p>`
+    : "";
+  await mailer().sendMail({
+    from: `"Registration Alert" <${process.env.MAIL_USER}>`,
+    to,
+    subject: `New registration: ${d.name || d.email} (${product.name})`,
+    html: `${issues}
+      <p><b>Name:</b> ${esc(d.name)}<br>
+      <b>Email:</b> ${esc(d.email)}<br>
+      <b>Phone:</b> ${esc(d.phone)}<br>
+      <b>City:</b> ${esc(d.city)}<br>
+      <b>Profession:</b> ${esc(d.profession)} ${d.other ? "(" + esc(d.other) + ")" : ""}<br>
+      <b>Payment ID:</b> ${esc(d.paymentId)}<br>
+      <b>Time:</b> ${esc(d.timestamp)}</p>`,
+  });
+}
+
+// WhatsApp Cloud API (Meta). Sends the unique Zoom link using an approved template.
+// Skipped automatically if the WA_* variables are not set.
+function waNumber(raw) {
+  const digits = String(raw || "").replace(/\D/g, "");
+  if (digits.length === 10) return "91" + digits; // assume India if no country code
+  return digits;
+}
+
+async function sendWhatsApp(d, zoomLink, product) {
+  const { WA_PHONE_NUMBER_ID, WA_ACCESS_TOKEN, WA_TEMPLATE_NAME } = process.env;
+  if (!WA_PHONE_NUMBER_ID || !WA_ACCESS_TOKEN || !WA_TEMPLATE_NAME) return false;
+
+  const to = waNumber(d.phone);
+  if (to.length < 11) throw new Error("Invalid phone for WhatsApp: " + d.phone);
+
+  const version = process.env.WA_API_VERSION || "v23.0";
+  const clean = (t) => String(t || "").replace(/[\n\t]+/g, " ").trim() || "-";
+
+  const res = await fetch(`https://graph.facebook.com/${version}/${WA_PHONE_NUMBER_ID}/messages`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${WA_ACCESS_TOKEN}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      messaging_product: "whatsapp",
+      to,
+      type: "template",
+      template: {
+        name: WA_TEMPLATE_NAME,
+        language: { code: process.env.WA_TEMPLATE_LANG || "en" },
+        components: [
+          {
+            type: "body",
+            parameters: [
+              { type: "text", text: clean(d.name || "there") },
+              { type: "text", text: clean(product.date || "To be announced") },
+              { type: "text", text: clean(product.time || "To be announced") },
+              { type: "text", text: clean(zoomLink) },
+            ],
+          },
+        ],
+      },
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error("WhatsApp failed: " + JSON.stringify(data));
+  return true;
+}
+
+async function saveToSheet(d, product) {
+  const url = product.sheetUrl;
+  if (!url) throw new Error("Sheet URL missing for " + product.name);
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      timestamp: d.timestamp,
+      payment_id: d.paymentId,
+      name: d.name,
+      email: d.email,
+      phone: d.phone,
+      city: d.city,
+      profession: d.profession,
+      other_profession: d.other,
+      amount: "₹" + d.amountRupees,
+      source: product.name,
+    }),
+  });
+  if (!res.ok) throw new Error("Sheet responded " + res.status);
+}
+
+async function handler(req, res) {
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+
+  const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
+  if (!secret) {
+    console.error("RAZORPAY_WEBHOOK_SECRET missing");
+    return res.status(500).json({ error: "Server not configured" });
+  }
+
+  const raw = await readRawBody(req);
+  if (!verifySignature(raw, req.headers["x-razorpay-signature"], secret)) {
+    return res.status(400).json({ error: "Invalid signature" });
+  }
+
+  let event;
+  try {
+    event = JSON.parse(raw.toString("utf8"));
+  } catch (e) {
+    return res.status(400).json({ error: "Bad JSON" });
+  }
+
+  if (event.event !== "payment.captured") {
+    return res.status(200).json({ ignored: event.event });
+  }
+
+  const p = (event.payload && event.payload.payment && event.payload.payment.entity) || {};
+
+  // The amount tells us which product was bought. Anything else is ignored
+  // (other pages / products on the same Razorpay account).
+  const product = getProducts().find((x) => x.amountPaise === p.amount);
+  if (!product) {
+    return res.status(200).json({ ignored: "different amount" });
+  }
+
+  const notes = Array.isArray(p.notes) ? {} : p.notes || {};
+  const d = {
+    paymentId: p.id,
+    email: p.email || pickField(notes, ["email"]),
+    phone: p.contact || pickField(notes, ["phone", "mobile"]),
+    name: pickField(notes, ["name", "fullname", "yourname"]),
+    city: pickField(notes, ["city"]),
+    profession: pickField(notes, ["profession"]),
+    other: pickOther(notes),
+    amountRupees: String(p.amount / 100),
+    timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+  };
+
+  if (!d.paymentId || !d.email) {
+    console.error("Missing payment id or email", JSON.stringify({ id: p.id, hasEmail: !!d.email }));
+    return res.status(200).json({ error: "Missing payment id or email" });
+  }
+
+  const problems = [];
+
+  // 1. Zoom unique link (a failure must not block the confirmation email)
+  let zoomLink = "";
+  try {
+    zoomLink = await registerOnZoom(d.name, d.email, product.meetingId);
+  } catch (e) {
+    console.error("Zoom error:", e.message);
+    problems.push("Zoom link could not be created: " + e.message);
+  }
+
+  // 2. Confirmation email. If this fails we return 500 so Razorpay retries.
+  try {
+    await sendConfirmation({
+      product,
+      name: d.name,
+      email: d.email,
+      paymentId: d.paymentId,
+      zoomLink,
+      amountRupees: d.amountRupees,
+    });
+  } catch (e) {
+    console.error("Confirmation email error:", e.message);
+    return res.status(500).json({ error: "Email failed" });
+  }
+
+  // 2b. WhatsApp with the unique Zoom link (failure does not trigger a retry)
+  if (zoomLink) {
+    try {
+      await sendWhatsApp(d, zoomLink, product);
+    } catch (e) {
+      console.error("WhatsApp error:", e.message);
+      problems.push("WhatsApp message failed: " + e.message);
+    }
+  }
+
+  // 3. Google Sheet (does not trigger a retry, to avoid duplicate emails)
+  try {
+    await saveToSheet(d, product);
+  } catch (e) {
+    console.error("Sheet error:", e.message);
+    problems.push("Google Sheet entry failed: " + e.message);
+  }
+
+  // 4. Admin alert
+  try {
+    await sendAdminAlert(d, problems, product);
+  } catch (e) {
+    console.error("Admin alert error:", e.message);
+  }
+
+  return res.status(200).json({ success: true });
+}
+
+module.exports = handler;
+module.exports.config = { api: { bodyParser: false } };
