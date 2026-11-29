@@ -1032,7 +1032,8 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 </div>
 
 <script>
-function openModal(){document.getElementById('modal').classList.add('active');document.body.style.overflow='hidden'}
+var PAYMENT_PAGE_URL='https://rzp.io/rzp/ju5G9NPd';
+function openModal(){window.location.href=PAYMENT_PAGE_URL}
 function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow=''}
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()})
 
