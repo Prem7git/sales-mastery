@@ -1233,7 +1233,7 @@ async function submitInlineForm(btn){
   try{
     var r=await fetch('/api/free-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     var d={};try{d=await r.json();}catch(e){}
-    if(r.ok&&d.success){window.location.href='/free/success.html';return;}
+    if(r.ok&&d.success){window.location.href='/SalesMastery/success.html';return;}
     alert(d.error||'Something went wrong. Please try again.');
   }catch(e){alert('Network error. Please check your connection and try again.');}
   btn.disabled=false;btn.textContent=label;
