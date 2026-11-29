@@ -618,7 +618,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 <div class="sticky-bar">
   <div class="sb-urgency">Take action now <span class="blink-seats">· Only Limited Seats</span></div>
   <div class="sb-reg-end">Registrations End <strong> Soon! </strong></div>
-  <button class="sb-btn" onclick="openModal()">Register Now only @₹15999</button>
+  <button class="sb-btn" onclick="openModal()">Register Now only @₹<span data-price>15999</span></button>
 </div>
 
 <!-- WHATSAPP FAB -->
@@ -637,7 +637,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 <!-- NAV -->
 <nav>
   <div class="nav-brand">Shruti Tiwari  · <span>Sales Warrior Bootcamp</span></div>
-  <button class="nav-btn" onclick="openModal()">REGISTER @₹15999 only </button>
+  <button class="nav-btn" onclick="openModal()">REGISTER @₹<span data-price>15999</span> only </button>
 </nav>
 
 <!-- HERO -->
@@ -659,7 +659,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     <div class="hc"><span class="hc-icon">✓</span> Build Authority &amp; Stop Sounding Desperate</div>
   </div>
   <div class="hero-btns" style="padding-bottom:28px">
-    <button class="btn-primary" onclick="openModal()">🎯 REGISTER FOR @₹15999 NOW</button>
+    <button class="btn-primary" onclick="openModal()">🎯 REGISTER FOR @₹<span data-price>15999</span> NOW</button>
     <a href="#learn" class="btn-secondary">See What You'll Learn →</a>
   </div>
 </section>
@@ -667,7 +667,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 <!-- URGENCY STRIP -->
 <div class="urgency-strip">
   <div class="uf">Filling Fast &nbsp;<span class="red">· Registration Closes Soon!</span></div>
-  <div class="ud">@₹15999 · <strong>Limited Seats Only</strong></div>
+  <div class="ud">@₹<span data-price>15999</span> · <strong>Limited Seats Only</strong></div>
 </div>
 
 <!-- STATS + RATINGS -->
@@ -688,15 +688,15 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 
 <!-- EVENT + FORM -->
 <div class="event-details" id="register">
-  <h2 class="sec-title" style="margin-bottom:18px">Register Now At <span class="gold">₹15999</span></h2>
+  <h2 class="sec-title" style="margin-bottom:18px">Register Now At <span class="gold">₹<span data-price>15999</span></span></h2>
   <div class="event-grid">
     <div class="ev-box">
       <div class="ev-icon">📅</div>
-      <div><div class="ev-label">Date</div><div class="ev-val">December 1st</div></div>
+      <div><div class="ev-label">Date</div><div class="ev-val" data-date>December 1st</div></div>
     </div>
     <div class="ev-box">
       <div class="ev-icon">🕐</div>
-      <div><div class="ev-label">Time</div><div class="ev-val">07:30 P.M.</div></div>
+      <div><div class="ev-label">Time</div><div class="ev-val" data-time>07:30 P.M.</div></div>
     </div>
     <div class="ev-box">
       <div class="ev-icon">🎥</div>
@@ -711,24 +711,8 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
 <div class="form-wrap">
   <div class="form-card">
     <h2>Secure Your Seat</h2>
-    <p class="form-sub">Fill your details below to register instantly</p>
-    <input type="text" id="f-name" placeholder="Full Name *" required>
-    <input type="tel" id="f-phone" placeholder="Mobile Number *" required maxlength="10">
-    <input type="email" id="f-email" placeholder="Email Address *" required>
-    <input type="text" id="f-city" placeholder="City *" required>
-    <select id="f-prof">
-      <option value="" disabled selected>Your Profession *</option>
-      <option>Direct Selling Professional</option>
-      <option>Insurance Advisor / Agent</option>
-      <option>Network Marketer</option>
-      <option>Coach / Consultant</option>
-      <option>Business Owner</option>
-      <option>Sales Professional</option>
-      <option>Housewife</option>
-      <option>Student</option>
-      <option>Other</option>
-    </select>
-    <button class="fbtn" onclick="submitInlineForm(this)">JOIN NOW @₹15999 only!</button>
+    <p class="form-sub">You will fill your details and pay securely on the next page</p>
+    <button class="fbtn" onclick="openModal()">JOIN NOW @₹<span data-price>15999</span> only!</button>
     <p class="fdiscl"> Limited Seats</p>
   </div>
 </div>
@@ -773,7 +757,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
   <!-- Dots (pagination) -->
   <div class="carousel-dots" id="carouselDots"></div>
 </div>
-  <button class="btn" onclick="openModal()">Join Now @₹15999 only!</button>
+  <button class="btn" onclick="openModal()">Join Now @₹<span data-price>15999</span> only!</button>
 </section>
 
 <!-- CATEGORY SKILLS (Turn Your Knowledge Into Sales) -->
@@ -815,7 +799,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     <div class="fw-item"><div class="fw-icon">✓</div>Want to build authority without being pushy or desperate.</div>
     <div class="fw-item"><div class="fw-icon">✓</div>Want to close high-ticket deals and become the #1 earner in your field.</div>
   </div>
-  <button class="btn" onclick="openModal()">Join Now @₹15999 only!</button>
+  <button class="btn" onclick="openModal()">Join Now @₹<span data-price>15999</span> only!</button>
 </section>
 
 <!-- WHAT YOU'LL LEARN -->
@@ -833,7 +817,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     <div class="learn-item"><div class="learn-icon">✓</div>How to stop losing confidence after rejection and build an unshakeable sales mindset.</div>
     <div class="learn-item"><div class="learn-icon">✓</div>How to stop sounding "salesy" and become a trusted advisor your clients love to buy from.</div>
   </div>
-  <button class="btn" onclick="openModal()">Join Now @₹15999 only!</button>
+  <button class="btn" onclick="openModal()">Join Now @₹<span data-price>15999</span> only!</button>
 </section>
 
 <!-- MAKE PROFITS / NO NEED SECTION -->
@@ -849,7 +833,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     <div class="nn-item"><div class="nn-icon">✓</div>You don't need any prior knowledge of sales psychology.</div>
   </div>
   <div class="no-need-footer">All we ask is that you be persistent and patient, we will take care of the rest.</div>
-  <button class="btn" onclick="openModal()">Join Now @₹15999 only!</button>
+  <button class="btn" onclick="openModal()">Join Now @₹<span data-price>15999</span> only!</button>
 </section>
 
 <!-- MEET YOUR MENTOR -->
@@ -871,7 +855,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     <li>Simple, actionable techniques anyone can apply immediately</li>
     <li>1M+ Lives Empowered · 1000+ Workshops · 10+ Years Exp.</li>
   </ul>
-  <button class="btn" onclick="openModal()">Join Now For @₹15999 only!</button>
+  <button class="btn" onclick="openModal()">Join Now For @₹<span data-price>15999</span> only!</button>
 </div>
 
 <!-- TESTIMONIALS / REAL RESULTS -->
@@ -921,7 +905,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
     </div>
   </div>
   <div style="margin-top:24px">
-    <button class="btn" onclick="openModal()">Only Limited Spots Left- Register for @₹15999 only</button>
+    <button class="btn" onclick="openModal()">Only Limited Spots Left- Register for @₹<span data-price>15999</span> only</button>
   </div>
 </section>
 
@@ -949,8 +933,8 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
       <div class="faq-a">Absolutely! There is a dedicated Live Q&amp;A session where Coach Shruti will answer your specific sales challenges in real time.</div>
     </div>
     <div class="faq-item">
-      <div class="faq-q">Is This Really at ₹15999? <span class="faq-arrow">+</span></div>
-      <div class="faq-a">Yes! The webinar is only @₹15999. Seats are strictly limited, so register now before it closes.</div>
+      <div class="faq-q">Is This Really at ₹<span data-price>15999</span>? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Yes! The webinar is only @₹<span data-price>15999</span>. Seats are strictly limited, so register now before it closes.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q">What Should I Do If I Have Any Additional Queries? <span class="faq-arrow">+</span></div>
@@ -995,7 +979,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal()">×</button>
     <div id="modal-form-view">
-      <h2>Register @₹15999 only!</h2>
+      <h2>Register @₹<span data-price>15999</span> only!</h2>
       <p class="modal-sub">Secure your spot in the live webinar</p>
       <input type="text" id="m-name" placeholder="Full Name *">
       <input type="tel" id="m-phone" placeholder="Mobile Number *" maxlength="10">
@@ -1013,7 +997,7 @@ footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
         <option>Student</option>
         <option>Other</option>
       </select>
-      <button class="mbtn" onclick="submitModal()">JOIN NOW @₹15999 only!</button>
+      <button class="mbtn" onclick="submitModal()">JOIN NOW @₹<span data-price>15999</span> only!</button>
       <p style="font-size:11px;text-align:center;color:#888;margin-top:10px">Limited Seats</p>
     </div>
     <div class="success-screen" id="modal-success-view">
@@ -1208,5 +1192,20 @@ createDots();
 goToSlide(0);
 </script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* ================= EDIT HERE: change price / date / time for this page ================= */
+var CONFIG = {
+  price: "15999",          // number only, without the rupee sign
+  date:  "December 12th",
+  time:  "07:30 P.M."
+};
+/* ======================================================================================= */
+(function(){
+  function fill(sel, val){ document.querySelectorAll(sel).forEach(function(e){ e.textContent = val; }); }
+  fill('[data-price]', CONFIG.price);
+  fill('[data-date]', CONFIG.date);
+  fill('[data-time]', CONFIG.time);
+})();
+</script>
 </body>
 </html>
