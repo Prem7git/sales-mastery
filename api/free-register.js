@@ -3,7 +3,7 @@
 
 const nodemailer = require("nodemailer");
 
-const webinarName = () => process.env.FREE_WEBINAR_NAME || "Free Sales Webinar";
+const webinarName = () => process.env.FREE_WEBINAR_NAME || "Sales Mastery Live Webinar";
 
 function esc(s) {
   return String(s == null ? "" : s)
