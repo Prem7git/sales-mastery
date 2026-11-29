@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Join Coach Shruti Tiwari's Live Free Sales Mastery Webinar. Learn high-ticket closing strategies, handle objections with confidence. Register Now!">
+<title>Free Sales Mastery | Live Webinar by Coach Shruti Tiwari</title>
+<link rel="icon" type="image/jpeg" href="https://www.coachshrutitiwari.com/swb/shruti.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1a1a2e;
+  --bg2:#16213e;
+  --bg3:#0f3460;
+  --card:#222236;
+  --gold:#fb7185;
+  --gold2:#e11d48;
+  --gold-light:#fda4af;
+  --white:#ffffff;
+  --light:#f5f1e8;
+  --green:#3ecf6e;
+  --red:#e84040;
+  --muted:#a0a8c0;
+  --border:rgba(255,255,255,0.09);
+  --dark-card:#1e1e30;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#1c1c2e;color:var(--white);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ═══ STICKY BOTTOM BAR ═══ */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:#fff;
+  border-top:3px solid var(--gold);
+  padding:8px 16px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  box-shadow:0 -6px 32px rgba(0,0,0,0.4);
+}
+.sb-urgency{
+  font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;
+  color:var(--red);text-align:center;
+}
+.sb-urgency span{color:var(--gold2)}
+.sb-reg-end{font-size:11px;color:#555;font-style:italic;text-align:center;margin-bottom:3px}
+.sb-reg-end strong{color:var(--red)}
+.sb-btn{
+  width:100%;max-width:440px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:15px;padding:14px 20px;border-radius:9px;border:none;cursor:pointer;
+  text-align:center;
+  box-shadow:0 4px 18px rgba(251,113,133,0.4);
+}
+
+/* ═══ TOP STRIP ═══ */
+.top-strip{
+  background:var(--red);text-align:center;padding:9px 16px;
+  font-size:12px;font-weight:700;letter-spacing:0.2px;display:flex;
+  align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+}
+.top-strip .fire{font-size:14px}
+
+/* ═══ NAV ═══ */
+nav{
+  background:#1c1c2e;
+  padding:13px 20px;display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;border-bottom:1px solid var(--border);
+}
+.nav-brand{font-family:'Montserrat',sans-serif;font-weight:800;font-size:15px;color:#ffffff;display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.nav-brand span{
+  color:var(--white);font-weight:700;font-size:12px;
+  background:rgba(251,113,133,0.18);
+  border:1px solid rgba(251,113,133,0.55);
+  border-radius:4px;
+  padding:2px 8px;
+  margin-left:0px;
+}
+.nav-btn{
+  background:transparent;border:2px solid var(--gold);
+  color:var(--gold);font-family:'Montserrat',sans-serif;font-weight:800;
+  font-size:11px;padding:8px 16px;border-radius:6px;cursor:pointer;letter-spacing:0.5px;
+}
+
+/* ═══ HERO ═══ */
+.hero{
+  background:#1c1c2e;
+  text-align:center;padding:28px 20px 0;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:300px;
+  background:radial-gradient(circle,rgba(251,113,133,0.06) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1.5px solid rgba(251,113,133,0.45);
+  border-radius:0px;padding:5px 14px;font-size:11px;font-weight:600;
+  color:rgba(255,255,255,0.85);margin-bottom:20px;
+  background:rgba(251,113,133,0.07);
+}
+.hero-badge .dot{width:8px;height:8px;background:var(--gold);border-radius:50%;flex-shrink:0;animation:pulse 1.6s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero h1{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(28px,8vw,44px);font-weight:900;line-height:1.15;margin-bottom:16px;
+  color:var(--white);
+}
+.hero h1 .gold{color:var(--gold);display:block}
+.hero .sub{
+  font-size:14px;color:rgba(255,255,255,0.7);
+  max-width:420px;margin:0 auto 20px;line-height:1.75;
+}
+.hero-checks{
+  display:flex;flex-direction:column;gap:10px;
+  max-width:360px;margin:0 auto 28px;text-align:left;
+}
+.blink-seats{color:var(--gold2);animation:blink-anim 1.2s ease-in-out infinite;}
+@keyframes blink-anim{0%,100%{opacity:1}50%{opacity:0.3}}
+.hc{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--white)}
+.hc-icon{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  background:var(--gold);color:#000;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;
+}
+.hero-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:0;padding-bottom:0;align-items:center;}
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;max-width:420px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:15px;text-align:center;padding:17px 20px;
+  border-radius:9px;border:none;cursor:pointer;
+  box-shadow:0 6px 28px rgba(251,113,133,0.35);
+  letter-spacing:0.2px;
+}
+.btn-secondary{
+  display:block;width:100%;max-width:420px;
+  background:transparent;border:1.5px solid rgba(255,255,255,0.25);
+  color:rgba(255,255,255,0.85);font-family:'Montserrat',sans-serif;font-weight:700;
+  font-size:13px;text-align:center;padding:14px 20px;
+  border-radius:9px;cursor:pointer;
+}
+/* whatsapp fab */
+.wa-fab{
+  position:fixed;bottom:120px;right:16px;z-index:9998;
+  width:52px;height:52px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(37,211,102,0.5);cursor:pointer;
+  font-size:26px;text-decoration:none;
+}
+
+/* ═══ COACH PHOTO ═══ */
+.coach-photo-section{
+  background:transparent;
+  display:flex;justify-content:center;align-items:center;
+  padding:20px 20px 0;position:relative;
+}
+.coach-photo-section::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:260px;height:260px;
+  background:radial-gradient(circle,rgba(251,113,133,0.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.coach-img-circle{
+  position:relative;z-index:1;
+  width:200px;height:200px;border-radius:50%;
+  border:4px solid var(--gold);
+  overflow:hidden;
+  box-shadow:0 0 0 10px rgba(251,113,133,0.12), 0 8px 40px rgba(251,113,133,0.25);
+}
+.coach-img-circle img{
+  width:100%;height:100%;object-fit:cover;object-position:top center;
+  display:block;
+}
+
+/* ═══ URGENCY STRIP ═══ */
+.urgency-strip{
+  background:var(--light);padding:14px 16px;text-align:center;
+}
+.uf{font-weight:800;font-size:14px;color:#111}
+.uf .red{color:var(--red)}
+.ud{font-size:11px;color:#666;margin-top:3px;font-style:italic}
+.ud strong{color:var(--red)}
+
+/* ═══ EVENT DETAILS BOX ═══ */
+.event-details{
+  background:#1c1c2e;padding:24px 20px;
+}
+.event-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin:0 auto 20px;
+}
+.ev-box{
+  background:rgba(251,113,133,0.08);border:1.5px solid rgba(251,113,133,0.3);
+  border-radius:10px;padding:14px 12px;display:flex;align-items:center;gap:10px;
+}
+.ev-icon{
+  width:36px;height:36px;background:var(--gold);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;
+}
+.ev-label{font-size:11px;color:var(--muted);margin-bottom:2px}
+.ev-val{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;color:var(--white)}
+
+/* ═══ REGISTER FORM ═══ */
+.form-wrap{background:#1c1c2e;padding:0 20px 32px}
+.form-card{
+  background:var(--white);border-radius:14px;padding:26px 20px;
+  max-width:480px;margin:0 auto;color:#111;
+}
+.form-card h2{
+  font-family:'Montserrat',sans-serif;font-size:18px;font-weight:900;
+  color:#0d1b35;text-align:center;margin-bottom:5px;
+}
+.form-sub{font-size:12px;text-align:center;color:#666;margin-bottom:16px}
+.form-card input,.form-card select{
+  width:100%;padding:13px 14px;border:1.5px solid #dde3ef;border-radius:8px;
+  font-size:14px;font-family:'Poppins',sans-serif;margin-bottom:10px;
+  outline:none;color:#111;background:#f8faff;transition:border-color 0.2s;
+}
+.form-card input:focus,.form-card select:focus{border-color:var(--gold)}
+.fbtn{
+  width:100%;padding:16px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:15px;border:none;border-radius:9px;cursor:pointer;margin-top:4px;
+  box-shadow:0 4px 18px rgba(251,113,133,0.35);
+}
+.fdiscl{font-size:11px;text-align:center;color:#888;margin-top:10px}
+
+/* ═══ STATS BAR ═══ */
+.stats-bar{
+  background:var(--light);padding:20px 16px;
+}
+.stats-inner{
+  display:flex;align-items:center;justify-content:space-around;flex-wrap:wrap;gap:12px;
+  max-width:480px;margin:0 auto;
+}
+.stat-item{text-align:center}
+.sn{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:var(--gold2);display:block}
+.sl{font-size:11px;color:#555;margin-top:1px}
+.stat-div{width:1px;height:36px;background:#ddd}
+/* also rated row */
+.rated-row{
+  text-align:center;padding:10px 0 0;
+  font-size:13px;font-weight:700;color:#111;
+}
+.rated-row .stars{color:var(--gold);font-size:16px;letter-spacing:2px;display:block;margin-bottom:2px}
+.stat-sub{font-size:11px;color:#666;text-align:center;padding-bottom:16px;}
+
+/* ═══ TOP PERFORMERS ═══ */
+.sec{padding:32px 20px}
+.sec.dark{background:#1c1c2e}
+.sec.mid{background:#22223a}
+.sec.light{background:var(--light);color:#111}
+
+.sec-title{
+  font-family:'Montserrat',sans-serif;
+  font-size:clamp(20px,5.5vw,28px);font-weight:900;
+  text-align:center;margin-bottom:20px;line-height:1.3;
+}
+.sec-title .gold{color:var(--gold)}
+.sec-title.dark-t{color:#0d1b35}
+.sec-sub{text-align:center;font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.sec-sub.dark-s{color:#555}
+
+/* performers grid */
+.performers-grid{display:flex;flex-direction:column;gap:10px;max-width:480px;margin:0 auto 24px}
+.perf-card{
+  background:var(--dark-card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;display:flex;align-items:center;gap:0;
+}
+.perf-img{width:80px;height:80px;object-fit:cover;flex-shrink:0}
+.perf-info{padding:12px 14px;flex:1}
+.perf-name{font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;color:var(--white)}
+.perf-role{font-size:11px;color:var(--muted);margin:2px 0 6px}
+.perf-earn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(251,113,133,0.1);border:1px solid rgba(251,113,133,0.3);
+  border-radius:20px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--gold);
+}
+
+/* ═══ CATEGORY CAROUSEL ═══ */
+.category-section{background:#1c1c2e;padding:28px 0}
+.cat-title{
+  font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;
+  text-align:center;margin-bottom:18px;color:var(--white);padding:0 20px;
+}
+.cat-scroll{
+  display:flex;gap:12px;overflow-x:auto;padding:0 20px 8px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+@media (max-width:768px){
+  .cat-scroll{
+    justify-content:flex-start;
+    flex-wrap:nowrap;
+  }
+}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-card{
+  flex-shrink:0;width:140px;
+  background:var(--dark-card);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;text-align:center;
+}
+.cat-card img{width:100%;height:90px;object-fit:cover}
+.cat-card-label{font-size:12px;font-weight:700;padding:8px 6px;color:var(--white)}
+
+/* ═══ FOR WHO ═══ */
+.for-who-list{
+  display:flex;flex-direction:column;gap:8px;max-width:480px;margin:0 auto 24px;
+}
+.fw-item{
+  background:rgba(251,113,133,0.06);border:1px solid rgba(251,113,133,0.18);
+  border-radius:10px;padding:13px 14px;
+  display:flex;align-items:center;gap:10px;font-size:13px;color:var(--white);
+}
+.fw-icon{
+  width:20px;height:20px;background:var(--gold);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#000;font-weight:900;flex-shrink:0;
+}
+
+/* ═══ WHAT YOU'LL LEARN ═══ */
+.learn-list{
+  display:flex;flex-direction:column;gap:8px;max-width:480px;margin:0 auto 24px;
+}
+.learn-item{
+  background:rgba(251,113,133,0.06);border:1px solid rgba(251,113,133,0.18);
+  border-radius:10px;padding:13px 14px;
+  display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--white);line-height:1.5;
+}
+.learn-icon{
+  width:20px;height:20px;background:var(--gold);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#000;font-weight:900;flex-shrink:0;margin-top:1px;
+}
+
+/* ═══ NO NEED ═══ */
+.no-need-list{
+  display:flex;flex-direction:column;gap:8px;max-width:480px;margin:0 auto 20px;
+}
+.nn-item{
+  background:rgba(62,207,110,0.05);border:1px solid rgba(62,207,110,0.18);
+  border-radius:10px;padding:13px 14px;
+  display:flex;align-items:center;gap:10px;font-size:13px;color:var(--white);
+}
+.nn-icon{
+  width:20px;height:20px;background:var(--green);border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#000;font-weight:900;flex-shrink:0;
+}
+.no-need-footer{
+  max-width:480px;margin:0 auto;text-align:center;
+  font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;
+  color:var(--white);line-height:1.5;margin-bottom:22px;padding:0 10px;
+}
+
+/* ═══ MENTOR ═══ */
+.mentor-section{background:#22223a;padding:32px 20px;text-align:center}
+.mentor-photo-wrap{position:relative;display:inline-block;margin-bottom:18px}
+.mentor-photo-wrap img{
+  width:160px;height:160px;border-radius:50%;
+  object-fit:cover;object-position:top;
+  border:3px solid var(--gold);
+  box-shadow:0 0 0 8px rgba(251,113,133,0.1);
+}
+.mentor-badge{
+  position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);
+  background:var(--gold);color:#000;
+  font-family:'Montserrat',sans-serif;font-weight:800;font-size:10px;
+  padding:4px 12px;border-radius:30px;white-space:nowrap;
+}
+.mentor-name{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;color:var(--gold)}
+.mentor-role{font-size:13px;color:var(--muted);margin:4px 0 14px}
+.mentor-bio{font-size:13px;color:rgba(255,255,255,0.8);max-width:440px;margin:0 auto 14px;line-height:1.75}
+.mentor-list{list-style:none;text-align:left;max-width:380px;margin:0 auto 22px}
+.mentor-list li{
+  font-size:13px;padding:8px 0;color:rgba(255,255,255,0.8);
+  border-bottom:1px solid var(--border);
+}
+.mentor-list li::before{content:'✦ ';color:var(--gold)}
+
+/* ═══ TESTIMONIALS ═══ */
+.testi-grid{display:flex;flex-direction:column;gap:14px;max-width:480px;margin:0 auto}
+.testi-card{
+  background:var(--dark-card);border:1px solid var(--border);
+  border-radius:12px;padding:16px;
+}
+.testi-header{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.testi-avatar{
+  width:48px;height:48px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--gold);flex-shrink:0;background:var(--bg3);
+}
+.testi-avatar img{width:100%;height:100%;object-fit:cover}
+.testi-name{font-weight:700;font-size:13px}
+.testi-role{font-size:11px;color:var(--muted)}
+.testi-stars{color:var(--gold);font-size:12px;margin-bottom:6px;letter-spacing:1px}
+.testi-text{font-size:12px;color:rgba(255,255,255,0.75);line-height:1.7}
+
+/* ═══ RATINGS BAR ═══ */
+.ratings-bar{
+  background:var(--light);padding:20px;text-align:center;
+  border-top:1px solid #e0ddd5;
+}
+.rb-stars{color:var(--gold2);font-size:24px;letter-spacing:3px;display:block;margin-bottom:5px}
+.rb-text{font-size:13px;color:#444}
+.rb-text strong{color:#111}
+.rb-sub{font-size:11px;color:#666;margin-top:4px}
+
+/* ═══ FAQ ═══ */
+.faq-list{max-width:480px;margin:0 auto}
+.faq-item{
+  background:var(--dark-card);border:1px solid var(--border);
+  border-radius:10px;margin-bottom:8px;overflow:hidden;
+}
+.faq-q{
+  font-weight:600;font-size:13px;display:flex;justify-content:space-between;
+  align-items:center;gap:10px;padding:15px 16px;cursor:pointer;
+}
+.faq-arrow{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--gold);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;flex-shrink:0;line-height:1;
+  transition:transform 0.3s;
+}
+.faq-item.open .faq-arrow{transform:rotate(45deg)}
+.faq-a{
+  font-size:12px;color:rgba(255,255,255,0.7);
+  padding:0 16px 15px;line-height:1.65;display:none;
+}
+.faq-item.open .faq-a{display:block}
+
+/* ═══ FINAL URGENCY ═══ */
+.final-urgency{background:var(--light);padding:28px 20px;text-align:center;color:#111}
+.fu-almost{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--red);margin-bottom:2px}
+.fu-almost span{color:var(--gold2)}
+.fu-seats{font-size:22px;font-weight:900;color:#111;font-family:'Montserrat',sans-serif;margin-bottom:4px}
+.fu-reg-end{font-size:12px;font-style:italic;color:#666;margin-bottom:16px}
+.fu-reg-end strong{color:var(--red)}
+
+/* ═══ FOOTER ═══ */
+footer{background:#0d0d1a;padding:24px 20px 110px;text-align:center}
+.foot-brand{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--gold);font-size:14px;margin-bottom:8px}
+.foot-tag{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;max-width:320px;margin-left:auto;margin-right:auto}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:16px}
+.foot-links a{font-size:11px;color:var(--muted)}
+.foot-copy{font-size:10px;color:#2a2a4a;margin-top:8px}
+
+/* ═══ MODAL ═══ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.82);z-index:99999;
+  align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.active{display:flex}
+.modal-box{
+  background:#fff;border-radius:14px;padding:26px 20px;
+  max-width:440px;width:100%;position:relative;
+  color:#111;max-height:90vh;overflow-y:auto;
+}
+.modal-close{position:absolute;top:12px;right:14px;font-size:22px;cursor:pointer;color:#666;background:none;border:none;line-height:1}
+.modal-box h2{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:900;color:#0d1b35;text-align:center;margin-bottom:5px}
+.modal-sub{font-size:12px;text-align:center;color:#666;margin-bottom:16px}
+.modal-box input,.modal-box select{
+  width:100%;padding:12px 14px;border:1.5px solid #dde3ef;border-radius:8px;
+  font-size:14px;font-family:'Poppins',sans-serif;margin-bottom:10px;
+  outline:none;color:#111;background:#f8faff;
+}
+.modal-box input:focus,.modal-box select:focus{border-color:var(--gold)}
+.modal-box .mbtn{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:15px;border:none;border-radius:9px;cursor:pointer;margin-top:4px;
+}
+
+/* ═══ SUCCESS ═══ */
+.success-screen{display:none;text-align:center;padding:8px 0}
+.ss-icon{font-size:48px;margin-bottom:12px}
+.ss-title{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:900;color:#0d1b35;margin-bottom:8px}
+.ss-sub{font-size:13px;color:#555;line-height:1.6;margin-bottom:16px}
+.ss-steps{list-style:none;text-align:left;margin-bottom:18px}
+.ss-steps li{font-size:13px;padding:8px 0;border-bottom:1px solid #eee;color:#333;display:flex;gap:10px}
+.ss-steps li .si{color:var(--gold);font-weight:800;flex-shrink:0}
+.wa-join-btn{display:block;width:100%;padding:14px;background:#25D366;color:#fff;font-family:'Montserrat',sans-serif;font-weight:800;font-size:14px;border-radius:9px;border:none;cursor:pointer;text-align:center}
+
+/* ═══ SHARED BUTTON ═══ */
+.btn{
+  display:block;width:calc(100% - 0px);max-width:480px;margin:0 auto;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;font-family:'Montserrat',sans-serif;font-weight:900;
+  font-size:15px;text-align:center;padding:16px 20px;
+  border-radius:9px;border:none;cursor:pointer;
+  box-shadow:0 6px 28px rgba(251,113,133,0.3);
+  letter-spacing:0.2px;
+}
+
+@media(max-width:380px){.stats-inner{gap:8px}.event-grid{grid-template-columns:1fr}}
+/* ===== SESSION CAROUSEL STYLES ===== */
+.session-carousel-container {
+  position: relative;
+  max-width: 700px;
+  margin: 24px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1e1e30;
+}
+
+.session-carousel-wrapper {
+  display: flex;
+  transition: transform 0.4s ease-in-out;
+  scroll-behavior: smooth;
+}
+
+.session-slide {
+  flex: 0 0 100%;
+  text-align: center;
+  padding: 0;
+}
+
+.session-slide img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border-radius: 16px 16px 0 0;
+}
+
+.session-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--white);
+  background: #0f0f1c;
+  padding: 14px 12px;
+  letter-spacing: 0.5px;
+  border-top: 1px solid rgba(251,113,133,0.3);
+}
+
+/* Arrows */
+.carousel-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  border: none;
+  color: var(--gold);
+  font-size: 28px;
+  font-weight: bold;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.2s;
+}
+
+.carousel-arrow:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.prev {
+  left: 12px;
+}
+
+.next {
+  right: 12px;
+}
+
+/* Dots */
+.carousel-dots {
+  text-align: center;
+  padding: 16px 0 20px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 6px;
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dot.active {
+  background-color: var(--gold);
+  width: 24px;
+  border-radius: 8px;
+}
+
+@media (max-width: 640px) {
+  .carousel-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+  }
+  .session-name {
+    font-size: 15px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-bar">
+  <div class="sb-urgency">Take action now <span class="blink-seats">· Only Limited Seats</span></div>
+  <div class="sb-reg-end">Registrations End <strong> Soon! </strong></div>
+  <button class="sb-btn" onclick="openModal()">Register FREE Now</button>
+</div>
+
+<!-- WHATSAPP FAB -->
+<a class="wa-fab" href="https://whatsapp.com/channel/0029VaCWY3h1t90U6tdNWx3x" target="_blank" aria-label="WhatsApp Chat">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="28" height="28" fill="white">
+    <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222.1 99.6-222.1 222.1 0 39.1 10.2 77.7 29.6 111.9L0 480l117.4-30.9c32.6 17.7 69.8 27 107.6 27h.1c122.3 0 224.1-99.6 224.1-222.1 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94.1-25.7l-6.8-4-69.9 18.3L73 324.2l-4.4-6.9c-18.4-29.5-28.1-63.6-28.1-98.8 0-101.6 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.7-3.3 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-65.7-5.7-9.7 5.7-9 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.7 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.3 5.8 23.7 9.3 31.8 11.9 13.4 4.2 25.6 3.6 35.2 2.2 10.8-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.5-1.3-2.3-4.9-3.6-10.4-6.4z"/>
+  </svg>
+</a>
+
+<!-- TOP STRIP -->
+<div class="top-strip">
+  <!-- <span class="fire">🔥</span> -->
+  <span>LIMITED SEATS – REGISTRATION WILL CLOSE SOON! SECURE YOUR SPOT NOW!</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Shruti Tiwari  · <span>Free Sales Mastery</span></div>
+  <button class="nav-btn" onclick="openModal()">REGISTER FREE</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span style="width:8px;height:8px;min-width:8px;min-height:8px;border-radius:50%;background:var(--gold);display:block;animation:pulse 1.6s ease-in-out infinite;"></span> LIVE WEBINAR &nbsp;·&nbsp; LIMITED SEATS</div>
+  <h1>Sales Warrior <span class="gold">Webinar</span></h1>
+  <p class="sub">Discover the exact on-ground sales psychology to confidently turn hesitant prospects into paying clients without sounding pushy, desperate, or "salesy."</p>
+  <div class="coach-photo-section">
+    <div class="coach-img-circle">
+      <img src="https://www.coachshrutitiwari.com/swb/shruti.jpg"
+           onerror="this.src='https://www.coachshrutitiwari.com/swb/shruti.jpg'"
+           alt="Coach Shruti Tiwari">
+    </div>
+  </div>
+<br>
+  <div class="hero-checks">
+    <div class="hc"><span class="hc-icon">✓</span> Close High-Ticket Deals With Confidence</div>
+    <div class="hc"><span class="hc-icon">✓</span> Handle Any Objection Like a Pro</div>
+    <div class="hc"><span class="hc-icon">✓</span> Build Authority &amp; Stop Sounding Desperate</div>
+  </div>
+  <div class="hero-btns" style="padding-bottom:28px">
+    <button class="btn-primary" onclick="openModal()">🎯 REGISTER FOR FREE NOW</button>
+    <a href="#learn" class="btn-secondary">See What You'll Learn →</a>
+  </div>
+</section>
+
+<!-- URGENCY STRIP -->
+<div class="urgency-strip">
+  <div class="uf">Filling Fast &nbsp;<span class="red">· Registration Closes Soon!</span></div>
+  <div class="ud">FREE · <strong>Limited Seats Only</strong></div>
+</div>
+
+<!-- STATS + RATINGS -->
+<div class="stats-bar">
+  <div class="rated-row">
+    <span class="stars">★★★★★</span>
+    Rated a complete 5 star on <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" style="height:16px;vertical-align:middle;display:inline;margin-left:4px;" alt="Google">
+  </div>
+  <div class="stats-inner" style="margin-top:14px">
+    <div class="stat-item"><span class="sn">1M+</span><span class="sl">Lives Empowered</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><span class="sn">1000+</span><span class="sl">Live Sessions</span></div>
+    <div class="stat-div"></div>
+    <div class="stat-item"><span class="sn" style="display:inline-block;">11+<br><span style="font-size:13px;font-weight:700;color:#555;">Years</span></span></div>
+  </div>
+  
+</div>
+
+<!-- EVENT + FORM -->
+<div class="event-details" id="register">
+  <h2 class="sec-title" style="margin-bottom:18px">Register Now - It's <span class="gold">FREE</span></h2>
+  <div class="event-grid">
+    <div class="ev-box">
+      <div class="ev-icon">📅</div>
+      <div><div class="ev-label">Date</div><div class="ev-val" data-date>December 1st</div></div>
+    </div>
+    <div class="ev-box">
+      <div class="ev-icon">🕐</div>
+      <div><div class="ev-label">Time</div><div class="ev-val" data-time>07:30 P.M.</div></div>
+    </div>
+    <div class="ev-box">
+      <div class="ev-icon">🎥</div>
+      <div><div class="ev-label">Venue</div><div class="ev-val">Zoom</div></div>
+    </div>
+    <div class="ev-box">
+      <div class="ev-icon">🌐</div>
+      <div><div class="ev-label">Language</div><div class="ev-val">Hindi + English</div></div>
+    </div>
+  </div>
+</div>
+<div class="form-wrap">
+  <div class="form-card">
+    <h2>Reserve Your Free Seat</h2>
+    <p class="form-sub">Fill your details below to register instantly</p>
+    <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;height:0;width:0" aria-hidden="true">
+    <input type="text" id="f-name" placeholder="Full Name *" required>
+    <input type="tel" id="f-phone" placeholder="Mobile Number *" required maxlength="10">
+    <input type="email" id="f-email" placeholder="Email Address *" required>
+    <input type="text" id="f-city" placeholder="City *" required>
+    <select id="f-prof">
+      <option value="" disabled selected>Your Profession *</option>
+      <option>Direct Selling Professional</option>
+      <option>Insurance Advisor / Agent</option>
+      <option>Network Marketer</option>
+      <option>Coach / Consultant</option>
+      <option>Business Owner</option>
+      <option>Sales Professional</option>
+      <option>Housewife</option>
+      <option>Student</option>
+      <option>Other</option>
+    </select>
+    <button class="fbtn" onclick="submitInlineForm(this)">RESERVE MY FREE SEAT</button>
+    <p class="fdiscl"> Limited Seats</p>
+  </div>
+</div>
+
+<!-- TOP PERFORMERS -->
+<section class="sec dark">
+  <h2 class="sec-title">Sales Warrior <span class="gold">Webinar</span></h2>
+  <p class="sec-sub">People have transformed their sales careers after attending Shruti's trainings.</p>
+  <!-- SESSION CAROUSEL (SLIDER) -->
+<div class="session-carousel-container">
+  <div class="session-carousel-wrapper" id="sessionCarousel">
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/workshop3.jpg" alt="Sales Psychology Mastery">
+      <div class="session-name">Sales Psychology Mastery</div>
+    </div>
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/shruti_corporate.jpg" alt="High Ticket Closing">
+      <div class="session-name">High Ticket Closing</div>
+    </div>
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/leadership2.jpg" alt="Objection Handling Bootcamp">
+      <div class="session-name">Objection Handling Bootcamp</div>
+    </div>
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/shruti_event.jpg" alt="Face to Face Closing">
+      <div class="session-name">Face‑to‑Face Closing</div>
+    </div>
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/leadership.jpg" alt="Leadership & Team Sales">
+      <div class="session-name">Leadership & Team Sales</div>
+    </div>
+    <div class="session-slide">
+      <img src="https://www.coachshrutitiwari.com/leadership3.jpeg" alt="Direct Selling Secrets">
+      <div class="session-name">Direct Selling Secrets</div>
+    </div>
+  </div>
+
+  <!-- Navigation Arrows -->
+  <button class="carousel-arrow prev" id="carouselPrev">❮</button>
+  <button class="carousel-arrow next" id="carouselNext">❯</button>
+
+  <!-- Dots (pagination) -->
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+  <button class="btn" onclick="openModal()">Reserve My Free Seat</button>
+</section>
+
+<!-- CATEGORY SKILLS (Turn Your Knowledge Into Sales) -->
+<div class="category-section">
+  <div class="cat-title">Turn Your Skills &amp; Knowledge Into <span style="color:var(--gold)">Sales Success</span></div>
+  <div class="cat-scroll">
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=200&h=120&fit=crop" alt="Direct Sales">
+      <div class="cat-card-label">Direct Sales</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=200&h=120&fit=crop" alt="Insurance">
+      <div class="cat-card-label">Insurance</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=200&h=120&fit=crop" alt="Network Marketing">
+      <div class="cat-card-label">Network Marketing</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=120&fit=crop" alt="Coaching">
+      <div class="cat-card-label">Coaching</div>
+    </div>
+    <div class="cat-card">
+      <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200&h=120&fit=crop" alt="Business">
+      <div class="cat-card-label">Business</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOR WHO -->
+<section class="sec mid" id="for-who">
+  <h2 class="sec-title">This Workshop Is For You If <span class="gold">You...</span></h2>
+  <div class="for-who-list">
+    <div class="fw-item"><div class="fw-icon">✓</div>Are looking for a consistent and high-paying source of income through sales.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Want to have a first-mover advantage as a top sales closer.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Are searching for a fail-proof method to handle objections and close deals.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Already in sales but struggling to convert premium clients.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Want to know the secrets of top earners in your industry.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Want to build authority without being pushy or desperate.</div>
+    <div class="fw-item"><div class="fw-icon">✓</div>Want to close high-ticket deals and become the #1 earner in your field.</div>
+  </div>
+  <button class="btn" onclick="openModal()">Reserve My Free Seat</button>
+</section>
+
+<!-- WHAT YOU'LL LEARN -->
+<section class="sec dark" id="learn">
+  <h2 class="sec-title">What You'll Learn In <span class="gold">The Webinar</span></h2>
+  <div class="learn-list">
+    <div class="learn-item"><div class="learn-icon">✓</div>How to find the #1 mistake that silently kills your sales deals before you even pitch.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>The exact "Instant YES" formula to handle "too expensive," "I'll think about it," and "let me ask family."</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>How to speak with the Alpha Voice technique so clients respect you like an expert.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>Step-by-step system to confidently close high-ticket deals face-to-face with zero pressure.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>How to build natural influence and make people WANT to buy from you without chasing or discounting.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>Real on-ground closing psychology from 10+ years of practical sales experience across India.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>Proven scripts you can use the very next day in your sales conversations.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>Live Q&amp;A - get your specific sales challenges answered live by Coach Shruti.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>How to stop losing confidence after rejection and build an unshakeable sales mindset.</div>
+    <div class="learn-item"><div class="learn-icon">✓</div>How to stop sounding "salesy" and become a trusted advisor your clients love to buy from.</div>
+  </div>
+  <button class="btn" onclick="openModal()">Reserve My Free Seat</button>
+</section>
+
+<!-- MAKE PROFITS / NO NEED SECTION -->
+<section class="sec mid">
+  <h2 class="sec-title" style="color:var(--white)">Close More Deals, <span class="gold">No Matter What!</span></h2>
+  <p class="sec-sub">Work part-time or full-time, build a real sales career on your terms.</p>
+  <div class="no-need-list">
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need years of sales experience.</div>
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need to be a natural-born talker.</div>
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need a big team or expensive tools.</div>
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need to know how to handle every objection (yet).</div>
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need to be pushy or aggressive.</div>
+    <div class="nn-item"><div class="nn-icon">✓</div>You don't need any prior knowledge of sales psychology.</div>
+  </div>
+  <div class="no-need-footer">All we ask is that you be persistent and patient, we will take care of the rest.</div>
+  <button class="btn" onclick="openModal()">Reserve My Free Seat</button>
+</section>
+
+<!-- MEET YOUR MENTOR -->
+<div class="mentor-section" id="about">
+  <div class="mentor-photo-wrap">
+    <img src="https://www.coachshrutitiwari.com/swb/shruti.jpg"
+         onerror="this.src='https://ui-avatars.com/api/?name=Shruti+Tiwari&size=300&background=22223a&color=fb7185'"
+         alt="Coach Shruti Tiwari">
+    <span class="mentor-badge">10+ Years of Influence</span>
+  </div>
+  <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Meet Your Mentor</div>
+  <div class="mentor-name">Shruti Tiwari</div>
+  <div class="mentor-role">Life and Sales Coach</div>
+  <p class="mentor-bio">Hi, I'm Shruti Tiwari. Using the power of real on-ground sales psychology, I have helped more than 1 million people boost their confidence, close more deals, and transform their income. My practical, actionable approach will help you become the top earner in your field.</p>
+  <ul class="mentor-list">
+    <li>Practical on-ground sales experience across industries</li>
+    <li>Specialized in high-ticket closing psychology</li>
+    <li>Focused on real sales situations not generic theory</li>
+    <li>Simple, actionable techniques anyone can apply immediately</li>
+    <li>1M+ Lives Empowered · 1000+ Workshops · 10+ Years Exp.</li>
+  </ul>
+  <button class="btn" onclick="openModal()">Reserve My Free Seat</button>
+</div>
+
+<!-- TESTIMONIALS / REAL RESULTS -->
+<section class="sec dark" id="testimonials">
+  <h2 class="sec-title">Real Results, <span class="gold">Real Stories</span></h2>
+  <p class="sec-sub">What past attendees say after training with Coach Shruti.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-header">
+        <div class="testi-avatar"><img src="https://www.coachshrutitiwari.com/swb/brajbala.jpg" alt="Brajbala Chouhan"></div>
+        <div><div class="testi-name">Brajbala Chouhan</div><div class="testi-role">Sales Professional</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Dear Shruti Tiwari ma'am you are truly a gem of a person. So much talented at such a young age, full of positivity and confidence that has in turn helped me boost confidence in myself. I have been able to discover myself as a human being. Thank you so much for doing what you do."</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-header">
+        <div class="testi-avatar"><img src="https://www.coachshrutitiwari.com/swb/mitul.jpg" alt="Mitul Daxini"></div>
+        <div><div class="testi-name">Mitul Daxini</div><div class="testi-role">Entrepreneur</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"We arrange so many training sessions but we find Shruti ma'am one of the best speakers. Excellent training, practical and impactful."</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-header">
+        <div class="testi-avatar"><img src="https://www.coachshrutitiwari.com/swb/mohit.jpg" alt="Mohit Kummar Manwani"></div>
+        <div><div class="testi-name">Mohit Kummar Manwani</div><div class="testi-role">Direct Seller</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Superb, Awesome, Inspirational, Life changing words &amp; Knowledge. Your Daily Dose of Morning Motivation is helping my team to get a day start with full of energy. Thanks Shruti ji!"</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-header">
+        <div class="testi-avatar"><img src="https://www.coachshrutitiwari.com/swb/kishan.jpg" alt="Kishan Prajapati"></div>
+        <div><div class="testi-name">Kishan Prajapati</div><div class="testi-role">Wellness Businessman</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Shruti ma'am is the real example and inspiration of women empowerment. She always gives extra effort in all the sessions. Really thankful for the great learning."</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-header">
+        <div class="testi-avatar"><img src="https://www.coachshrutitiwari.com/swb/suraj.jpg" alt="Suraj Gupta"></div>
+        <div><div class="testi-name">Suraj Gupta</div><div class="testi-role">Businessman</div></div>
+      </div>
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text">"Really it's a pleasure to learn from Shruti ma'am. She is truly a 'Gem' at such a young age and has a very special talent to inspire others."</div>
+    </div>
+  </div>
+  <div style="margin-top:24px">
+    <button class="btn" onclick="openModal()">Only Limited Spots Left - Register FREE</button>
+  </div>
+</section>
+
+<!-- RATINGS -->
+<div class="ratings-bar">
+  <span class="rb-stars">★★★★★</span>
+  <div class="rb-text"><strong>Rated a complete 5 star on <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_92x30dp.png" style="height:16px;vertical-align:middle;display:inline;margin-left:4px;" alt="Google"></strong> by past webinar attendees</div>
+  <div class="rb-sub">1M+ Lives Empowered &nbsp;·&nbsp; 1000+ Workshops Done &nbsp;·&nbsp; 10+ Years Experience</div>
+</div>
+
+<!-- FAQ -->
+<section class="sec mid">
+  <h2 class="sec-title">FAQ<span class="gold">'s</span></h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">What If I Am Unable to Attend the Webinar Live? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">This is a LIVE-only training session. If for any reason you cannot attend, please inform our team in advance and we will do our best to help. No recording will be provided, attending live is the only way to get full value.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How Can I Join the Webinar? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">After registering, you will receive a Zoom link via email and WhatsApp. Simply click the link at the scheduled time to join the live session.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I Ask Questions During the Webinar? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Absolutely! There is a dedicated Live Q&amp;A session where Coach Shruti will answer your specific sales challenges in real time.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is This Really Free? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Yes! The webinar is completely free. Seats are strictly limited, so register now before it fills up.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What Should I Do If I Have Any Additional Queries? <span class="faq-arrow">+</span></div>
+      <div class="faq-a">Reach out to us on Instagram @coachshrutitiwari or email us at team.risewithshruti@gmail.com. We're happy to help!</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL URGENCY -->
+<div class="final-urgency">
+  <div class="fu-almost">Register now <span>· Only Limited Seats Left</span></div>
+  <div class="fu-seats">Don't Miss This Opportunity!</div>
+  <div class="fu-reg-end">Registrations End <strong>soon!</strong></div>
+  <button class="btn" style="max-width:420px;margin-bottom:10px" onclick="openModal()">REGISTER FOR THE LIVE WEBINAR NOW</button>
+  <div style="font-size:12px;color:#888;margin-top:6px">Secure your seat before registration closes today.</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-brand">Shruti Tiwari · Free Sales Mastery</div>
+  <p class="foot-tag">Empowering sales professionals to master influence and close more deals with confidence and authenticity.</p>
+  <div class="foot-links">
+    <a href="https://instagram.com/coachshrutitiwari">Instagram</a>
+    <a href="https://www.facebook.com/share/1JxUk9ttgM/">Facebook</a>
+    <a href="https://www.youtube.com/@coachshrutitiwari">YouTube</a>
+    <a href="https://t.me/coachshrutitiwari">Telegram</a>
+    <a href="https://www.linkedin.com/in/shruti-tiwari-b94169191">LinkedIn</a>
+  </div>
+  <div style="margin-bottom:16px">
+    <button class="btn" style="max-width:320px;font-size:14px;margin-bottom:8px" onclick="openModal()">REGISTER YOUR SEAT</button>
+  </div>
+  <div style="margin-bottom:10px;font-size:11px;color:var(--muted)">
+    <a href="https://www.coachshrutitiwari.com" style="color:var(--muted)">Home</a> &nbsp;·&nbsp;
+    <a href="#" style="color:var(--muted)">Terms</a> &nbsp;·&nbsp;
+    <a href="#" style="color:var(--muted)">Privacy</a>
+  </div>
+  <div class="foot-copy">© 2026 Coach Shruti Tiwari · Free Sales Mastery · All Rights Reserved</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-form-view">
+      <h2>Register @FREE only!</h2>
+      <p class="modal-sub">Secure your spot in the live webinar</p>
+      <input type="text" id="m-name" placeholder="Full Name *">
+      <input type="tel" id="m-phone" placeholder="Mobile Number *" maxlength="10">
+      <input type="email" id="m-email" placeholder="Email Address *">
+      <input type="text" id="m-city" placeholder="City *">
+      <select id="m-prof">
+        <option value="" disabled selected>Your Profession *</option>
+        <option>Direct Selling Professional</option>
+        <option>Insurance Advisor / Agent</option>
+        <option>Network Marketer</option>
+        <option>Coach / Consultant</option>
+        <option>Business Owner</option>
+        <option>Sales Professional</option>
+        <option>Housewife</option>
+        <option>Student</option>
+        <option>Other</option>
+      </select>
+      <button class="mbtn" onclick="submitModal()">RESERVE MY FREE SEAT</button>
+      <p style="font-size:11px;text-align:center;color:#888;margin-top:10px">Limited Seats</p>
+    </div>
+    <div class="success-screen" id="modal-success-view">
+      <div class="ss-icon">🎉</div>
+      <div class="ss-title">YOU'RE REGISTERED!</div>
+      <p class="ss-sub">You're successfully registered for the <strong>Free Sales Mastery</strong> Live Webinar!</p>
+      <ul class="ss-steps">
+        <li><span class="si">1</span><span><strong>Check your email</strong>- confirmation &amp; webinar joining link sent to your inbox</span></li>
+        <li><span class="si">2</span><span><strong>Join our WhatsApp Group</strong> to get reminders, tips &amp; exclusive insights</span></li>
+        <li><span class="si">3</span><span><strong>Add to your calendar</strong> and mark the date so you don't miss it</span></li>
+        <li><span class="si">!</span><span><strong>No recording</strong> will be provided, attend LIVE to get full value</span></li>
+      </ul>
+      <a href="https://chat.whatsapp.com/F2MRR8f6Q0s6osqdk4N4zY?s=cl&p=a&mlu=1" class="wa-join-btn" target="_blank">JOIN OUR WHATSAPP GROUP</a>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(){document.getElementById('modal').classList.add('active');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow=''}
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()})
+
+function validate(ids){
+  let ok=true;
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el||!el.value.trim()){if(el)el.style.borderColor='#e84040';ok=false}
+    else el.style.borderColor='#dde3ef';
+  });
+  return ok;
+}
+
+async function submitInlineForm(btn) {
+  if (!validate(['f-name','f-phone','f-email','f-prof'])) return;
+  btn.textContent = "Processing...";
+  btn.disabled = true;
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const profession = document.getElementById('f-prof').value;
+  try {
+    const res = await fetch('/api/swb-create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, email, profession })
+    });
+    const data = await res.json();
+    if (!data.orderId) throw new Error('Order failed');
+    const options = {
+      key: data.keyId,
+      amount: data.amount,
+      currency: data.currency,
+      name: 'Coach Shruti Tiwari',
+      description: 'Sales Warrior Bootcamp — ₹15999',
+      order_id: data.orderId,
+      prefill: { name, email, contact: phone },
+      theme: { color: '#fb7185' },
+      handler: async function(response) {
+        const verifyRes = await fetch('/api/swb-verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            name, email, phone, profession
+          })
+        });
+        const verifyData = await verifyRes.json();
+        if (verifyData.success) window.location.href = '/swb/success.html';
+        else { btn.textContent = 'Try Again'; btn.disabled = false; }
+      },
+      modal: { ondismiss: function() { btn.textContent = 'JOIN NOW FOR ₹15999'; btn.disabled = false; } }
+    };
+    new window.Razorpay(options).open();
+  } catch(e) {
+    btn.textContent = 'Try Again'; btn.disabled = false;
+  }
+}
+
+async function submitModal() {
+  if (!validate(['m-name','m-phone','m-email','m-prof'])) return;
+  const btn = document.querySelector('.mbtn');
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+  const name = document.getElementById('m-name').value.trim();
+  const phone = document.getElementById('m-phone').value.trim();
+  const email = document.getElementById('m-email').value.trim();
+  const profession = document.getElementById('m-prof').value;
+  try {
+    const res = await fetch('/api/swb-create-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, phone, email, profession })
+    });
+    const data = await res.json();
+    if (!data.orderId) throw new Error('Order failed');
+    const options = {
+      key: data.keyId,
+      amount: data.amount,
+      currency: data.currency,
+      name: 'Coach Shruti Tiwari',
+      description: 'Sales Warrior Bootcamp — ₹15999',
+      order_id: data.orderId,
+      prefill: { name, email, contact: phone },
+      theme: { color: '#fb7185' },
+      handler: async function(response) {
+        const verifyRes = await fetch('/api/swb-verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            name, email, phone, profession
+          })
+        });
+        const verifyData = await verifyRes.json();
+        if (verifyData.success) window.location.href = '/swb/success.html';
+        else { btn.textContent = 'Try Again'; btn.disabled = false; }
+      },
+      modal: { ondismiss: function() { btn.textContent = 'JOIN NOW FOR ₹15999'; btn.disabled = false; } }
+    };
+    new window.Razorpay(options).open();
+  } catch(e) {
+    btn.textContent = 'Try Again'; btn.disabled = false;
+  }
+}
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>item.classList.toggle('open'));
+});
+// SESSION CAROUSEL LOGIC
+const wrapper = document.getElementById('sessionCarousel');
+const slides = document.querySelectorAll('.session-slide');
+const prevBtn = document.getElementById('carouselPrev');
+const nextBtn = document.getElementById('carouselNext');
+const dotsContainer = document.getElementById('carouselDots');
+
+let currentIndex = 0;
+const totalSlides = slides.length;
+
+// Create dots
+function createDots() {
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.classList.add('dot');
+    if (i === currentIndex) dot.classList.add('active');
+    dot.addEventListener('click', () => goToSlide(i));
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function updateDots() {
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((dot, idx) => {
+    if (idx === currentIndex) dot.classList.add('active');
+    else dot.classList.remove('active');
+  });
+}
+
+function goToSlide(index) {
+  if (index < 0) index = totalSlides - 1;
+  if (index >= totalSlides) index = 0;
+  currentIndex = index;
+  wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+  updateDots();
+}
+
+function nextSlide() { goToSlide(currentIndex + 1); }
+function prevSlide() { goToSlide(currentIndex - 1); }
+
+// Event listeners
+nextBtn.addEventListener('click', nextSlide);
+prevBtn.addEventListener('click', prevSlide);
+
+// Touch/swipe support (optional)
+let touchStartX = 0;
+wrapper.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+wrapper.addEventListener('touchend', (e) => {
+  const touchEndX = e.changedTouches[0].screenX;
+  if (touchEndX + 40 < touchStartX) nextSlide();
+  if (touchEndX - 40 > touchStartX) prevSlide();
+});
+
+// Initialize
+createDots();
+goToSlide(0);
+</script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* ================= EDIT HERE: change date / time for this page ================= */
+var CONFIG = {
+  date: "December 1st",
+  time: "07:30 P.M."
+};
+/* =============================================================================== */
+(function(){
+  function fill(sel,val){document.querySelectorAll(sel).forEach(function(e){e.textContent=val;});}
+  fill('[data-date]',CONFIG.date); fill('[data-time]',CONFIG.time);
+})();
+
+/* Free registration: every button scrolls to the form, the form posts to /api/free-register */
+function openModal(){
+  var el=document.getElementById('f-name');
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){el.focus({preventScroll:true});},600);}
+}
+async function submitInlineForm(btn){
+  var g=function(id){var e=document.getElementById(id);return e?e.value.trim():'';};
+  var body={name:g('f-name'),phone:g('f-phone'),email:g('f-email'),city:g('f-city'),profession:g('f-prof'),website:g('f-website')};
+  if(!body.name||!body.phone||!body.email||!body.city||!body.profession){alert('Please fill in all the fields.');return;}
+  var label=btn.textContent;btn.disabled=true;btn.textContent='Please wait...';
+  try{
+    var r=await fetch('/api/free-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    var d={};try{d=await r.json();}catch(e){}
+    if(r.ok&&d.success){window.location.href='/free/success.html';return;}
+    alert(d.error||'Something went wrong. Please try again.');
+  }catch(e){alert('Network error. Please check your connection and try again.');}
+  btn.disabled=false;btn.textContent=label;
+}
+</script>
+</body>
+</html>
